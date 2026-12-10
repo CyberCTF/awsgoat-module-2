@@ -7,9 +7,12 @@ name: Register lab
 #
 # A lab not yet approved (private, not in the publishing secrets' repository list) skips the
 # registration with a notice instead of failing.
+#
+# Run on demand only for now: this lab is a cloud lab in the launcher's own format (cloud/ and
+# cloud/lab.yml), which publish-lab-action doesn't read yet (it looks for Isoloom's former
+# cloud-services output, which Isoloom 3.0 no longer makes). A run would fail at `isoloom
+# generate`; push-triggered registration comes back once the action takes cloud/lab.yml.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # One registration waiting for approval per lab: a newer push replaces the older pending run.
