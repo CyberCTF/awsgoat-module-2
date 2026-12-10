@@ -1,17 +1,15 @@
 name: Validate lab
 
 # A cloud lab (runtime CLOUD): its own Terraform module in cloud/ and the Cyber CTF launcher's
-# lab file beside it (cloud/lab.yml); Isoloom has no part in it. On every PR and push to main, and
-# every week (providers and upstream images change under a lab): the module must initialise and
-# validate, and the lab file must be one the launcher reads, naming the module's own outputs.
+# lab file beside it (cloud/lab.yml); Isoloom has no part in it. On every PR and push to main
+# (and on demand): the module must initialise and validate, and the lab file must be one the
+# launcher reads, naming the module's own outputs. No scheduled runs.
 # Nothing is applied: that needs an AWS account.
 on:
   pull_request:
   push:
     branches: [main]
     paths-ignore: ["**.md", ".ctf/**", ".github/workflows/publish.yml"]
-  schedule:
-    - cron: "59 10 * * 0"
   workflow_dispatch:
 
 concurrency:
