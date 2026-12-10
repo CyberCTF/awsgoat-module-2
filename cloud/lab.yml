@@ -1,0 +1,15 @@
+# The Cyber CTF launcher's file for this lab (runtime CLOUD): what it needs beside the Terraform
+# module in this folder, which is AWSGoat's module 2 (upstream, with one change; see UPSTREAM.md).
+provider: aws
+# The load balancer and its two public IPv4 addresses, a t3.micro container instance and its
+# address, and a db.t3.micro MySQL 8.0 database: 8.0 is past standard support, so RDS Extended
+# Support adds $0.10 per vCPU-hour (2 vCPUs) to it.
+hourly_usd: 0.28
+outputs:
+  app: ad_Target_URL
+checks:
+  - http: "http://{{ outputs.app }}"
+message: |
+  The application answers at http://{{ outputs.app }} (the container takes a minute or two
+  to start). Start as an outsider and find your way to the AWS account. Walkthrough:
+  app/attack-manuals/module-2/.

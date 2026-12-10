@@ -7,6 +7,10 @@ name: Register lab
 #
 # A lab not yet approved (private, not in the publishing secrets' repository list) skips the
 # registration with a notice instead of failing.
+#
+# A cloud lab (runtime CLOUD) in the launcher's own format: its Terraform module in cloud/ and
+# cloud/lab.yml beside it, which publish-lab-action reads (v1.3.0+) for the lab's cloud. Isoloom
+# has no part in it, so there is no generate step.
 on:
   push:
     branches: [main]
@@ -39,13 +43,12 @@ jobs:
       - if: steps.gate.outputs.enabled == 'true'
         uses: actions/checkout@v4
       - if: steps.gate.outputs.enabled == 'true'
-        uses: isoloom/isoloom@v0.10.1
-      - if: steps.gate.outputs.enabled == 'true'
-        run: isoloom generate
-      - if: steps.gate.outputs.enabled == 'true'
         uses: CyberCTF/publish-lab-action@v1
         with:
           client_id: ${{ secrets.CYBERAUTH_CLIENT_ID }}
           client_secret: ${{ secrets.CYBERAUTH_CLIENT_SECRET }}
           backend_url: ${{ secrets.CYBERBACKEND_URL }}
           token_url: ${{ secrets.CYBERAUTH_TOKEN_URL }}
+          # The oldest Isothrum runner that runs the lab (3.0: the launcher 2.0 runner, which
+          # applies a Terraform module as it is).
+          isothrum_version: "3.0.0"
